@@ -1,0 +1,27 @@
+# LoRA fine-tuning config for pi0
+# Uses custom train_lora.py (not the old train_model.py)
+dataset:
+  repo_id: omy_pnp_language
+  root: ./omy_pnp_language
+
+policy:
+  type: pi0
+  chunk_size: 5
+  n_action_steps: 5
+
+peft:
+  r: 16
+  lora_alpha: 16
+  target_modules: "all-linear"
+  lora_dropout: 0.0
+
+# Training hyperparameters
+lr: 2.5e-4                     # LoRA learning rate (higher than full FT)
+output_dir: ./ckpt/pi0_omy_lora
+batch_size: 4                  # Reduce if OOM (pi0 is ~3B params)
+num_workers: 4
+seed: 42
+steps: 20_000
+log_freq: 50
+save_freq: 5_000
+save_checkpoint: true

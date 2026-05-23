@@ -1,0 +1,30 @@
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# 模型权重/检查点
+ckpt/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# 数据集/资产（如果很大）
+asset/objaverse/
+*.obj
+*.glb
+*.gltf
+
+# 奇怪的文件
+=0.14.0
+
+# 日志/输出
+*.log
+output/
+results/
+
+# 环境
+.env
